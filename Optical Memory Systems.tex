@@ -1,0 +1,1183 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    pdftitle={Optical Memory Systems: Complete Build and Integration Specification},
+    pdfauthor={Martin Hristov},
+    pdfsubject={Optical Memory, Holographic Storage, GST-on-Waveguide, Optical Disc Arrays},
+    pdfkeywords={optical memory, holographic storage, phase-change memory, optical disc, photonics}
+}
+
+\title{\textbf{Optical Memory Systems:\\Complete Build and Integration Specification}}
+\author{Martin Hristov}
+\date{June 24, 2026}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\Huge \bfseries Optical Memory Systems}\\[0.5cm]
+{\Large Complete Build and Integration Specification}\\[0.3cm]
+{\large Holographic, GST-on-Waveguide, and Optical Disc Array Technologies}\\[2cm]
+
+{\large Martin Hristov}\\[0.5cm]
+\texttt{M.V.Hristov@proton.me}\\[2cm]
+\texttt{June 24, 2026}\\[2cm]
+
+\begin{tabular}{|p{12cm}|}
+\hline
+\centering
+\textbf{Document Type:} Complete Engineering Build Specification\\
+\textbf{License:} CC BY 4.0 \\
+\textbf{Patent Status:} Patent-pending technologies described\\
+\textbf{Repository:} \href{https://github.com/MartinVHristov/Optical-Memory-Systems}{GitHub} \,|\, 
+\href{https://osf.io/dav6s/overview}{OSF} \,|\, 
+\href{https://independent.academia.edu/MartinHristov37}{Academia} \,|\, 
+\href{https://ai.vixra.org/author/martin_hristov}{viXra}\\
+\hline
+\end{tabular}
+
+\vfill
+{\small This document provides complete technical specifications for building high-capacity optical memory systems 
+capable of storing terabytes to petabytes of data. Three complementary technologies are detailed: holographic data 
+storage, phase-change memory on waveguide, and high-density optical disc arrays. All components specified are 
+commercially available or have known fabrication processes as of June 2026. The optical memory architectures 
+described herein are patent-pending, and commercial implementation may require a separate patent license.}
+\end{titlepage}
+
+\newpage
+
+\section{Licensing and Patent Notice}
+
+\subsection{Document License (CC BY 4.0)}
+This specification document (including its text, tables, diagrams, and build instructions) is released under the
+\textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+You may copy and redistribute the material in any medium or format, and remix, transform, and build upon the material,
+provided appropriate attribution is given.
+
+\subsection{Patent Rights}
+\textbf{Important:} CC BY 4.0 is a copyright license for the document and \emph{does not grant any patent license}.
+The optical memory architectures, system designs, and fabrication processes described in this document are
+\textbf{patent-pending}. Accordingly, any commercial implementation of these designs \textbf{may require a separate 
+patent license from the inventor}, if and to the extent that valid patent claims cover such implementations. 
+The term ``patent-pending'' indicates that one or more patent applications have been filed but have not yet 
+matured into issued patents.
+
+\subsection{Research and Educational Use}
+Non-commercial research, educational, and personal experimentation with the described designs is permitted under
+the CC BY 4.0 license, subject to the patent rights notice above. Researchers and hobbyists building prototypes
+for non-commercial purposes are welcome to do so without a patent license.
+
+\subsection{No Legal Advice}
+This notice is provided for clarity and is not legal advice. If you intend to commercialize or distribute products
+implementing the architectures or processes described herein, consult qualified legal counsel regarding patent 
+clearance and licensing.
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Purpose and Scope}
+
+This specification document provides engineering-level detail sufficient to construct prototype and production optical memory systems. The technologies described are intended for integration with high-performance computing systems requiring:
+\begin{itemize}
+    \item Storage capacities from 1TB to 1PB per device
+    \item Access times faster than SSD (microseconds to nanoseconds)
+    \item Non-volatile data retention
+    \item Parallel readout capabilities
+    \item Cost-effective scaling
+\end{itemize}
+
+\subsection{Three Technology Tracks}
+
+\begin{enumerate}
+    \item \textbf{Holographic Volume Storage:} Highest density, parallel page access, microsecond latency
+    \item \textbf{GST-on-Waveguide:} On-chip integration, nanosecond access, rewritable
+    \item \textbf{Optical Disc Arrays:} Lowest cost, commodity components, terabyte scalability
+\end{enumerate}
+
+\subsection{Technology Comparison}
+
+\begin{longtable}{|p{3cm}|p{3cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Parameter} & \textbf{Holographic} & \textbf{GST-on-WG} & \textbf{Disc Array} & \textbf{SSD (reference)} \\
+\hline
+Capacity/vol & 1 TB/cm³ & 10 GB/cm² & 0.5 TB/disk & 1 TB/device \\
+Access time & 10-100 μs & 1-10 ns & 50-150 ms & 50-100 μs \\
+Read rate & 1-10 Gb/s & 10-100 Gb/s & 0.5 Gb/s & 3-6 Gb/s \\
+Write rate & 0.1-1 Gb/s & 1-10 Gb/s & 0.5 Gb/s & 1-3 Gb/s \\
+Write endurance & Unlimited (RO) & 10⁶-10⁹ cycles & Unlimited (RO) & 10⁴-10⁵ cycles \\
+Power/TB & 0.1-1 W & 1-5 W & 0.5-2 W & 3-10 W \\
+Cost/GB (vol) & \$0.05-0.10 & \$1-2 & \$0.02-0.05 & \$0.10-0.20 \\
+\hline
+\end{longtable}
+
+\newpage
+
+\section{Holographic Data Storage System}
+
+\subsection{Physical Principles}
+
+Holographic storage records data throughout the volume of a photosensitive medium using interference between two coherent light beams. The data page (a 2D array of pixels) is imprinted on a signal beam, which interferes with a reference beam inside the medium. The resulting interference pattern modulates the refractive index of the medium, storing both amplitude and phase information.
+
+Readout uses the same reference beam, which diffracts from the stored grating to reconstruct the original data page onto a camera sensor.
+
+\subsection{Complete System Architecture}
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{|c|}
+\hline
+\textbf{Laser Source} \\
+\hline
+$\downarrow$ \\
+\hline
+\textbf{Beam Splitter} \\
+\hline
+$\swarrow \qquad \qquad \qquad \searrow$ \\
+\hline
+\textbf{Signal Path} \qquad \qquad \qquad \textbf{Reference Path} \\
+\hline
+$\downarrow$ \qquad \qquad \qquad \qquad \qquad $\downarrow$ \\
+\hline
+\textbf{Beam Expander} \qquad \qquad \qquad \textbf{Beam Steering} \\
+\hline
+$\downarrow$ \qquad \qquad \qquad \qquad \qquad $\downarrow$ \\
+\hline
+\textbf{Spatial Light Modulator} \qquad \qquad \textbf{Angle Control} \\
+\hline
+$\downarrow$ \qquad \qquad \qquad \qquad \qquad $\downarrow$ \\
+\hline
+\textbf{Fourier Lens} \qquad \qquad \qquad \textbf{Fourier Lens} \\
+\hline
+$\searrow \qquad \qquad \qquad \swarrow$ \\
+\hline
+\textbf{Storage Medium} \\
+\hline
+$\downarrow$ \\
+\hline
+\textbf{Diffracted Beam} \\
+\hline
+$\downarrow$ \\
+\hline
+\textbf{Imaging Lens} \\
+\hline
+$\downarrow$ \\
+\hline
+\textbf{CMOS Sensor} \\
+\hline
+$\downarrow$ \\
+\hline
+\textbf{Read Channel} \\
+\hline
+$\downarrow$ \\
+\hline
+\textbf{Interface} \\
+\hline
+\end{tabular}
+\caption{Holographic Data Storage System Architecture}
+\label{fig:holographic-arch}
+\end{figure}
+
+\subsection{Component Specifications}
+
+\subsubsection{Laser Source}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Type & Diode-pumped solid-state or high-power diode \\
+Wavelength & 405 nm (blue) or 532 nm (green) \\
+Power & 100-500 mW (write), 10-50 mW (read) \\
+Coherence length & >1 m (required for interference) \\
+Linewidth & <1 MHz \\
+Beam quality & TEM00, M² < 1.1 \\
+Polarization & Linear, extinction ratio >100:1 \\
+Stability & <1\% power drift over 1 hour \\
+Lifetime & >10,000 hours \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Models:}
+\begin{itemize}
+    \item 405nm: Nichia NDV4316 (500mW) + temperature controller
+    \item 532nm: Coherent Sapphire 488-200 (200mW) or Cobolt 05-01 series
+\end{itemize}
+
+\subsubsection{Spatial Light Modulator (SLM)}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Type & Liquid crystal on silicon (LCOS) or DLP \\
+Resolution & 1920×1080 minimum, 3840×2160 preferred \\
+Pixel pitch & <8 μm \\
+Fill factor & >90\% \\
+Frame rate & >1000 Hz (for write/read cycling) \\
+Contrast ratio & >1000:1 \\
+Optical efficiency & >60\% at design wavelength \\
+Interface & HDMI 2.0 or DisplayPort, or direct LVDS \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Models:}
+\begin{itemize}
+    \item LCOS: Sony 4K SXRD (4096×2160, 60Hz native, can be overclocked)
+    \item DLP: Texas Instruments DLP9000 (2560×1600, 12,500 fps binary mode)
+    \item For prototyping: HOLOEYE GAEA-2 (4160×2464, 60Hz, \$15,000)
+\end{itemize}
+
+\subsubsection{CMOS Sensor}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Type & Global shutter CMOS \\
+Resolution & Match SLM resolution (2-16 MP) \\
+Pixel size & 5-10 μm \\
+Frame rate & >1000 fps (continuous) \\
+Dynamic range & >60 dB \\
+Quantum efficiency & >50\% at design wavelength \\
+Read noise & <5 e- \\
+Interface & USB 3.0, CameraLink, or CoaXPress \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Models:}
+\begin{itemize}
+    \item FLIR Blackfly S (4MP, 1500 fps, \$3,000)
+    \item Photron FASTCAM (high speed, \$10,000+)
+    \item Custom sensor array for integrated systems
+\end{itemize}
+
+\subsubsection{Beam Steering (Reference Arm)}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Type & Galvanometer mirror pair or acousto-optic deflector \\
+Angular range & ±20 degrees minimum \\
+Angular resolution & <0.001 degrees \\
+Settling time & <100 μs (galvo), <1 μs (AOD) \\
+Repeatability & <0.001 degrees \\
+Clear aperture & >5 mm \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Models:}
+\begin{itemize}
+    \item Galvo: Cambridge Technology 6215H (small beam, \$2,000)
+    \item AOD: Isomet 1205C (40MHz bandwidth, \$3,500)
+\end{itemize}
+
+\subsubsection{Storage Media - Photopolymer (Write-Once)}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Material & Acrylate-based photopolymer with photosensitizer \\
+Thickness & 0.5-2.0 mm \\
+Sensitivity & 50-500 mJ/cm² (M\# per unit thickness) \\
+Dynamic range (M\#) & 5-20 per mm \\
+Shrinkage & <0.1\% \\
+Scattering loss & <1\%/mm \\
+Birefringence & <10 nm/cm \\
+Shelf life (unexposed) & >1 year at -20°C \\
+Shelf life (exposed) & >50 years at room temperature \\
+\hline
+\end{longtable}
+
+\textbf{Fabrication Process:}
+\begin{enumerate}
+    \item Mix monomers: 40-60\% acrylate monomers (e.g., dipentaerythritol penta/hexa-acrylate), 30-50\% polymeric binder (e.g., cellulose acetate butyrate), 0.5-2\% photoinitiator (e.g., Irgacure 784), 0.1-1\% thermal stabilizer
+    \item Filter through 0.2μm filter
+    \item Degas under vacuum for 1 hour
+    \item Cast between glass plates with spacer
+    \item Cure under uniform UV light (post-recording)
+\end{enumerate}
+
+\textbf{Suppliers:}
+\begin{itemize}
+    \item Monomers: Sartomer, Sigma-Aldrich
+    \item Photoinitiators: Ciba (now BASF), Sigma-Aldrich
+    \item Pre-formulated: Aprilis (historical), InPhase (historical) - formulas available in literature
+\end{itemize}
+
+\subsubsection{Storage Media - Photorefractive Crystal (Rewritable)}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Material & Iron-doped lithium niobate (LiNbO₃:Fe) \\
+Dimensions & 10×10×5 mm to 50×50×20 mm \\
+Doping concentration & 0.01-0.1 mol\% Fe \\
+Absorption coefficient & 1-5 cm⁻¹ @ 532nm \\
+Dynamic range (M\#) & 1-5 \\
+Response time & 0.1-10 seconds (write/erase) \\
+Thermal fixing required & Yes (160°C for 1 hour) \\
+Supplier & Deltronic Crystal Industries, Crystech \\
+Cost & \$500-\$5,000 depending on size/quality \\
+\hline
+\end{longtable}
+
+\subsection{Optical Layout Design}
+
+\subsubsection{Lens Specifications}
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Lens} & \textbf{Focal Length} & \textbf{Diameter} & \textbf{Type} \\
+\hline
+Beam expander input & 10-25 mm & 5-10 mm & Plano-convex \\
+Beam expander output & 100-250 mm & 25-50 mm & Plano-convex \\
+Fourier lens (signal) & 50-100 mm & 25-50 mm & Doublet, achromatic \\
+Fourier lens (reference) & 50-100 mm & 25-50 mm & Doublet, achromatic \\
+Imaging lens & 50-100 mm & 25-50 mm & Doublet, achromatic \\
+\hline
+\end{longtable}
+
+All lenses require anti-reflection coating for design wavelength.
+
+\subsubsection{Alignment Requirements}
+
+\begin{itemize}
+    \item Beam collimation: <λ/10 wavefront error
+    \item SLM to Fourier lens distance: focal length ±0.5 mm
+    \item Medium position: Fourier plane ±0.1 mm
+    \item Reference beam angle accuracy: <0.01°
+    \item Sensor alignment: pixel-accurate registration
+\end{itemize}
+
+\subsection{Electronic Control System}
+
+\subsubsection{Controller Architecture}
+
+\begin{verbatim}
+    [Host Computer (PCIe/USB)]
+              ↓
+    [FPGA Controller Board]
+         ↓        ↓        ↓
+    [SLM]   [Camera]   [Steering]
+         ↓        ↓        ↓
+    [Timing & Synchronization Unit]
+         ↓
+    [Laser Modulation]
+\end{verbatim}
+
+\subsubsection{FPGA Specifications}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+FPGA Family & Xilinx Kintex UltraScale+ or Intel Arria 10 \\
+Logic cells & >500k \\
+Memory & >10 Mb block RAM, external DDR4 \\
+Transceivers & >16 at 10+ Gb/s \\
+I/O & LVDS for SLM/camera, high-speed DAC for steering \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Board:}
+\begin{itemize}
+    \item Xilinx KCU105 evaluation board (\$3,000)
+    \item Intel Arria 10 GX FPGA Development Kit (\$4,000)
+\end{itemize}
+
+\subsubsection{Timing Requirements}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Operation} & \textbf{Timing} \\
+\hline
+SLM update to laser trigger & <1 μs \\
+Camera exposure to readout & <1 μs synchronization \\
+Steering settle to laser trigger & <1 μs \\
+Page write sequence & 10-100 μs total \\
+Page read sequence & 1-10 μs total \\
+\hline
+\end{longtable}
+
+\subsection{Data Encoding and Signal Processing}
+
+\subsubsection{Page Format}
+
+A data page consists of:
+\begin{itemize}
+    \item Data area: N×N pixels (e.g., 1000×1000 = 1M pixels)
+    \item Sync marks: Fixed patterns for alignment
+    \item Error correction: Reed-Solomon or LDPC encoded
+    \item Modulation coding: To avoid DC balance issues
+\end{itemize}
+
+\subsubsection{Modulation Codes}
+
+Common codes for holographic storage:
+\begin{itemize}
+    \item 6:8 modulation (6 data bits to 8 pixels)
+    \item Balanced codes with equal numbers of 0/1
+    \item Efficiency: 50-75\%
+\end{itemize}
+
+\subsubsection{Signal Processing Chain}
+
+\begin{enumerate}
+    \item Raw camera image capture
+    \item Pixel position correction (distortion mapping)
+    \item Equalization (deconvolution of optical PSF)
+    \item Threshold detection
+    \item Demodulation
+    \item Error correction decoding
+\end{enumerate}
+
+\subsubsection{Error Correction}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Code type & LDPC or Reed-Solomon \\
+Code rate & 0.8-0.9 \\
+Interleaving & Yes, across page and multiple pages \\
+Target BER after ECC & <10^{-15} \\
+\hline
+\end{longtable}
+
+\subsection{Assembly Procedure}
+
+\subsubsection{Phase 1: Optical Bench Assembly}
+
+\begin{enumerate}
+    \item Mount laser on isolated platform with temperature control
+    \item Install beam splitter and verify 50/50 split ratio
+    \item Assemble beam expanders, verify collimation with shear plate
+    \item Mount SLM on 5-axis stage, align to optical axis
+    \item Mount Fourier lenses, verify focal plane positions
+    \item Install beam steering with position feedback
+    \item Mount camera on translation stage
+    \item Perform coarse alignment with visible laser
+\end{enumerate}
+
+\subsubsection{Phase 2: Electronic Integration}
+
+\begin{enumerate}
+    \item Install FPGA controller and connect to host
+    \item Connect SLM with high-speed differential cables
+    \item Connect camera with CameraLink or USB 3.0
+    \item Connect beam steering drivers
+    \item Implement timing synchronization
+    \item Verify all components communicate
+\end{enumerate}
+
+\subsubsection{Phase 3: Fine Alignment}
+
+\begin{enumerate}
+    \item Use test grating patterns to verify interference
+    \item Adjust reference beam angle for Bragg matching
+    \item Optimize Fourier lens positions for minimum distortion
+    \item Calibrate camera pixel mapping
+    \item Measure page error rate vs. alignment
+    \item Lock down all adjustments
+\end{enumerate}
+
+\subsection{Calibration}
+
+\subsubsection{Transfer Function Measurement}
+
+\begin{equation}
+H(u,v) = \frac{F_{\text{out}}(u,v)}{F_{\text{in}}(u,v)}
+\end{equation}
+
+Measure using single-pixel test patterns or known gratings.
+
+\subsubsection{Page Registration}
+
+\begin{enumerate}
+    \item Record fixed sync pattern
+    \item Compute centroid positions
+    \item Generate distortion map polynomial
+    \item Apply in read processing
+\end{enumerate}
+
+\subsubsection{Equalization Filter}
+
+\begin{equation}
+\hat{d}(x,y) = \mathcal{F}^{-1}\left[\frac{\mathcal{F}[r(x,y)]}{H(u,v) + \sigma^2/|H(u,v)|}\right]
+\end{equation}
+
+Wiener filter using measured OTF.
+
+\subsection{Bill of Materials - Prototype System}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Component} & \textbf{Qty} & \textbf{Unit Cost} & \textbf{Subtotal} \\
+\hline
+Laser (532nm, 200mW) & 1 & \$3,000 & \$3,000 \\
+Spatial Light Modulator (1080p) & 1 & \$5,000 & \$5,000 \\
+CMOS Camera (4MP, 1000fps) & 1 & \$3,000 & \$3,000 \\
+Beam steering (galvo pair) & 1 & \$2,000 & \$2,000 \\
+FPGA controller board & 1 & \$3,000 & \$3,000 \\
+Photopolymer media (10 pcs) & 1 & \$500 & \$500 \\
+Optics (lenses, mirrors, mounts) & 1 & \$5,000 & \$5,000 \\
+Mechanical hardware & 1 & \$2,000 & \$2,000 \\
+Assembly labor (hours) & 200 & \$100 & \$20,000 \\
+\hline
+\textbf{Prototype Total} & & & \textbf{\$43,500} \\
+\hline
+\end{longtable}
+
+\subsection{Volume Production Cost Estimate}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Component} & \textbf{Volume Cost (10k units)} & \textbf{Notes} \\
+\hline
+Laser diode (405nm) & \$20 & Mass production pricing \\
+LCOS SLM & \$50 & Display industry volume \\
+CMOS sensor & \$15 & Smartphone camera volume \\
+MEMS steering & \$10 & MEMS mirror volume \\
+ASIC controller & \$15 & Custom chip \\
+Media cartridge & \$5 & Replicated like DVD \\
+Optics (molded) & \$10 & Injection molded lenses \\
+Assembly & \$10 & Automated \\
+\hline
+\textbf{Total} & \textbf{\$135} & Per drive \\
+Media cost & \textbf{\$5-10} & Per 1TB cartridge \\
+\hline
+\end{longtable}
+
+\newpage
+
+\section{GST-on-Waveguide Optical Memory}
+
+\subsection{Principles of Operation}
+
+Phase-change materials (GST: Ge₂Sb₂Te₅) can switch between amorphous and crystalline states when heated by optical pulses. The two states have different refractive indices and absorption coefficients, enabling data storage. When integrated on a silicon photonic waveguide, the GST cell acts as a non-volatile memory element that can be read optically with low power.
+
+\subsection{Material Properties of GST}
+
+\begin{longtable}{|p{5cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Property} & \textbf{Amorphous} & \textbf{Crystalline} \\
+\hline
+Refractive index @ 1550nm & ~4.0 + i0.01 & ~6.5 + i1.5 \\
+Absorption coefficient & ~100 cm⁻¹ & ~10,000 cm⁻¹ \\
+Density & 5.8 g/cm³ & 6.2 g/cm³ \\
+Electrical resistivity & High (MΩ·cm) & Low (mΩ·cm) \\
+\hline
+\end{longtable}
+
+\subsection{Device Structure}
+
+The GST memory cell is integrated directly on a silicon photonic waveguide. An input waveguide carries optical power past the GST cell, which modulates the transmitted signal based on its phase state (amorphous or crystalline). A resistive heater adjacent to the cell provides electrical pulses for write and erase operations.
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\multicolumn{3}{|c|}{\textbf{Top View}} \\
+\hline
+Input WG & GST Cell & Output WG \\
+$\longrightarrow$ & $\square$ & $\longrightarrow$ \\
+\hline
+\multicolumn{3}{|c|}{Heater Electrode (adjacent)} \\
+\hline
+\multicolumn{3}{|c|}{Detector (at output)} \\
+\hline
+\end{tabular}
+\caption{GST-on-Waveguide Memory Cell — Top View}
+\label{fig:gst-top}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{|p{3cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Cross Section (Layer Stack)}} \\
+\hline
+\multicolumn{4}{|c|}{Upper Cladding (SiO$_2$, 100--500 nm)} \\
+\hline
+\multicolumn{4}{|c|}{Heater Electrode (TiN or ITO, 50--100 nm)} \\
+\hline
+\multicolumn{4}{|c|}{GST Cell (Ge$_2$Sb$_2$Te$_5$, 10--100 nm)} \\
+\hline
+\multicolumn{4}{|c|}{Waveguide (Silicon, 220 nm)} \\
+\hline
+\multicolumn{4}{|c|}{Buried Oxide (SiO$_2$, 2 $\mu$m)} \\
+\hline
+\multicolumn{4}{|c|}{Silicon Substrate (700 $\mu$m)} \\
+\hline
+\end{tabular}
+\caption{GST-on-Waveguide Memory Cell — Cross Section}
+\label{fig:gst-cross}
+\end{figure}
+
+\subsection{Complete Specifications}
+
+\subsubsection{Waveguide Layer}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Material & Silicon-on-insulator (SOI) \\
+Silicon thickness & 220 nm ± 10 nm \\
+Buried oxide thickness & 2 μm ± 0.1 μm \\
+Waveguide width & 450 nm (single-mode) \\
+Etch depth & Full etch (220 nm) or rib (150 nm) \\
+Propagation loss & <2 dB/cm \\
+\hline
+\end{longtable}
+
+\subsubsection{GST Cell}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Material & Ge₂Sb₂Te₅ (stoichiometric) \\
+Deposition method & Sputtering (DC or RF) \\
+Thickness & 10-100 nm (20 nm typical) \\
+Lateral dimensions & 100 nm - 1 μm (200 nm typical) \\
+Position & On top of waveguide (evanescent coupling) \\
+Capping layer & 5-10 nm ITO or thin metal for heater \\
+\hline
+\end{longtable}
+
+\subsubsection{Heater Electrodes}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Material & TiN, Pt, or ITO \\
+Thickness & 50-100 nm \\
+Resistance & 50-500 Ω \\
+Pulse voltage & 1-5 V \\
+Pulse duration & 10-500 ns \\
+\hline
+\end{longtable}
+
+\subsubsection{Monolithic Integration with PGP}
+
+For PGP processor integration, GST cells are fabricated on the same die as silicon photonic resonators, in back-end-of-line (BEOL) layers above the waveguide layer.
+
+\subsection{Fabrication Process Flow}
+
+\begin{enumerate}
+    \item \textbf{Start:} SOI wafer (220nm Si / 2μm BOX / 700μm handle)
+    \item \textbf{Waveguide patterning:} E-beam lithography or DUV stepper, ICP etch
+    \item \textbf{Cladding deposition:} PECVD SiO₂, 100-500nm
+    \item \textbf{Via opening:} Lithography + etch to expose waveguide
+    \item \textbf{GST deposition:} Sputtering (DC magnetron, Ar pressure 2-5 mTorr, power 20-100W)
+    \item \textbf{GST patterning:} Lift-off or etch (dry etch with CH₄/H₂ or Cl₂/Ar)
+    \item \textbf{Heater deposition:} Sputter TiN or ITO
+    \item \textbf{Heater patterning:} Lift-off or etch
+    \item \textbf{Top cladding:} PECVD SiO₂
+    \item \textbf{Metal contacts:} Deposit and pattern Al or Cu
+    \item \textbf{Annealing:} Optional 200-300°C for 1-2 minutes (affects initial state)
+\end{enumerate}
+
+\subsection{Write/Read/Erase Operations}
+
+\subsubsection{Write (Set to Crystalline)}
+
+\begin{itemize}
+    \item Pulse: Long, moderate power (100-500 ns, 1-3 V)
+    \item Heating: Above crystallization temperature (150-200°C) but below melting
+    \item Result: Low resistance, high absorption
+\end{itemize}
+
+\subsubsection{Erase (Reset to Amorphous)}
+
+\begin{itemize}
+    \item Pulse: Short, high power (10-50 ns, 3-5 V)
+    \item Heating: Above melting temperature (>600°C)
+    \item Quench: Fast cooling (>10°C/ns) to avoid recrystallization
+    \item Result: High resistance, low absorption
+\end{itemize}
+
+\subsubsection{Read}
+
+\begin{itemize}
+    \item Method 1: Optical transmission through waveguide (low power, <0.1 V)
+    \item Method 2: Electrical resistance measurement (if electrodes present)
+    \item Power: <1 μW to avoid disturbing state
+    \item Speed: <1 ns (optical), >10 ns (electrical)
+\end{itemize}
+
+\subsection{Array Architecture}
+
+\subsubsection{Memory Bank Organization}
+
+The GST memory array is organized as a crossbar architecture where each memory cell sits at the intersection of an input waveguide (word line) and an output waveguide (bit line), with a dedicated heater electrode for write/erase operations.
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{\textbf{GST Memory Array — 3×3 Example}} \\
+\hline
+& \textbf{Bit Line 1} & \textbf{Bit Line 2} & \textbf{Bit Line 3} \\
+\hline
+\textbf{Word Line 1} & Cell (1,1) & Cell (1,2) & Cell (1,3) \\
+\hline
+\textbf{Word Line 2} & Cell (2,1) & Cell (2,2) & Cell (2,3) \\
+\hline
+\textbf{Word Line 3} & Cell (3,1) & Cell (3,2) & Cell (3,3) \\
+\hline
+\end{tabular}
+\caption{GST Memory Array Crossbar Organization}
+\label{fig:gst-array}
+\end{figure}
+
+Each cell contains:
+\begin{itemize}
+    \item \textbf{Input coupling:} Evanescent coupling from the word line waveguide
+    \item \textbf{GST element:} Phase-change material at the intersection point
+    \item \textbf{Heater electrode:} Thin-film resistive element for thermal switching
+    \item \textbf{Output coupling:} Evanescent coupling to the bit line waveguide
+    \item \textbf{Detector:} Photodetector at the end of each bit line for readout
+\end{itemize}
+
+\subsubsection{Addressing}
+
+\begin{itemize}
+    \item Row select: Optical input to specific waveguide
+    \item Column select: Electrical pulse to specific heater
+    \item Read: Optical input + measure transmission at output
+    \item Write/erase: Optical input (for heating assist) + electrical pulse
+\end{itemize}
+
+\subsection{Performance Characteristics}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Cell size & 0.1-1 μm² (optical), 1-10 μm² (with heater) \\
+Density & 10-100 GB/cm² \\
+Write time & 10-100 ns \\
+Erase time & 10-100 ns \\
+Read time & <1 ns (optical) \\
+Write energy & 1-10 pJ/bit \\
+Endurance & 10⁶-10⁹ cycles \\
+Retention & >10 years @ 85°C \\
+Optical contrast (ON/OFF) & 10-100× \\
+\hline
+\end{longtable}
+
+\subsection{Control Electronics}
+
+\subsubsection{Write Driver Array}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Output voltage & 0-5 V programmable \\
+Rise time & <2 ns \\
+Pulse width & 10-500 ns programmable \\
+Number of channels & 64-1024 per chip \\
+Channel isolation & >40 dB \\
+\hline
+\end{longtable}
+
+\subsubsection{Optical Readout}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Detector type & Ge-on-Si waveguide-integrated \\
+Responsivity & >0.8 A/W \\
+Bandwidth & >10 GHz \\
+Noise & <10 pA/√Hz \\
+Array size & 64-1024 channels \\
+\hline
+\end{longtable}
+
+\subsection{Bill of Materials - Prototype Array (1 cm², 10GB)}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Component} & \textbf{Qty} & \textbf{Unit Cost} & \textbf{Subtotal} \\
+\hline
+SOI wafer (4") & 1 & \$500 & \$500 \\
+GST sputter target & 1 & \$300 & \$300 \\
+Mask set (5 levels) & 1 & \$5,000 & \$5,000 \\
+Fabrication (MPW run) & 1 & \$15,000 & \$15,000 \\
+Dicing & 10 & \$50 & \$500 \\
+Packaging & 10 & \$100 & \$1,000 \\
+Driver ASIC (prototype) & 1 & \$20,000 & \$20,000 \\
+Test & 10 & \$200 & \$2,000 \\
+\hline
+\textbf{Total (10 dies)} & & & \textbf{\$44,300} \\
+\textbf{Per die cost} & & & \textbf{\$4,430} \\
+\hline
+\end{longtable}
+
+\subsection{Volume Production Cost}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Component} & \textbf{Volume Cost (100k dies)} & \textbf{Notes} \\
+\hline
+SOI wafer (300mm) & \$500 & 600+ dies per wafer \\
+GST deposition & \$10 & Per wafer \\
+Lithography & \$50 & Per wafer (DUV) \\
+Etch/deposition & \$50 & Per wafer \\
+Dicing/packaging & \$5 & Per die \\
+Driver integration & \$10 & On-chip or separate \\
+\hline
+\textbf{Total per die} & \textbf{\$15-25} & 10-100GB capacity \\
+\hline
+\end{longtable}
+
+\newpage
+
+\section{Optical Disc Array System}
+
+\subsection{Architecture Overview}
+
+For applications requiring lowest cost per terabyte, an array of Blu-ray or similar optical discs provides a practical solution. Modern Blu-ray discs store 100GB per layer (4 layers = 400GB per disc). A 100-disc autoloader provides 40TB raw capacity.
+
+\subsection{Drive Components}
+
+\subsubsection{Blu-ray Drive Specifications}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Laser wavelength & 405 nm \\
+Numerical aperture & 0.85 \\
+Disc capacity & 100GB per layer (BDXL), 4 layers = 400GB \\
+Data rate read & 72 MB/s (6×) \\
+Data rate write & 54 MB/s (4×) \\
+Interface & SATA or USB 3.0 \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Model:} Pioneer BDR-X13UBK (\$200)
+
+\subsubsection{Modified Drive for Parallel Readout}
+
+For higher performance, drives can be modified to:
+\begin{itemize}
+    \item Remove spindle motor (discs pre-loaded)
+    \item Add multiple optical pickups (4-8 per disc side)
+    \item Parallel readout: 4×72 MB/s = 288 MB/s per disc
+\end{itemize}
+
+\subsection{Array Architecture}
+
+\begin{verbatim}
+    [Controller PC/Server]
+            ↓ (SAS/SATA)
+    [Backplane / Expander]
+         ↓     ↓     ↓
+    [Drive1] [Drive2] [Drive3] ... [DriveN]
+         ↓     ↓     ↓
+    [Discs in autoloader mechanism]
+    
+    Autoloader:
+    - Magazine with 50-500 discs
+    - Robotic pick/place mechanism
+    - 2-10 drives (reads) + 1-2 writers
+\end{verbatim}
+
+\subsection{Robotic Autoloader Specifications}
+
+\begin{longtable}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Parameter} & \textbf{Specification} \\
+\hline
+Disc capacity & 100-500 discs \\
+Drive bays & 2-10 read drives, 1-2 write drives \\
+Load time & 3-10 seconds (disc to drive) \\
+Interface & Ethernet, RS-232 \\
+Power & 50-200W \\
+\hline
+\end{longtable}
+
+\textbf{Recommended Source:} Used DVD/CD autoloaders (Disc Makers, Primera) can be retrofitted with Blu-ray drives.
+
+\subsection{RAID-Like Configurations}
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Config} & \textbf{Capacity (100 discs)} & \textbf{Read Speed} & \textbf{Redundancy} \\
+\hline
+JBOD & 40TB & 100-500 MB/s & None \\
+RAID 0 (striping) & 40TB & 500 MB/s+ & None \\
+RAID 1 (mirror) & 20TB & 100-500 MB/s & 1 disc failure \\
+RAID 5 (parity) & 36TB & 300-400 MB/s & 1 disc failure \\
+\hline
+\end{longtable}
+
+\subsection{Custom High-Density Design}
+
+For maximum density, a custom system can be built:
+
+\subsubsection{Disc Specifications}
+\begin{itemize}
+    \item Custom replicated discs with pre-recorded data
+    \item 10 layers per disc (experimental)
+    \item 1TB per disc (10×100GB layers)
+\end{itemize}
+
+\subsubsection{Drive Array}
+\begin{itemize}
+    \item 16 parallel read heads per disc
+    \item 500 MB/s per disc (16 × 32 MB/s)
+    \item 10 discs simultaneously = 5 GB/s
+\end{itemize}
+
+\subsubsection{Robot}
+\begin{itemize}
+    \item 10,000 disc magazine
+    \item 2 second load time
+    \item 10PB total capacity
+    \item 2-5 second access time (any disc)
+\end{itemize}
+
+\subsection{Cost Analysis}
+
+\begin{longtable}{|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Configuration} & \textbf{Capacity} & \textbf{Cost} \\
+\hline
+Single Blu-ray drive + discs & 4TB (10 discs) & \$500 \\
+Small autoloader (100 discs) & 40TB & \$5,000 \\
+Medium autoloader (500 discs) & 200TB & \$20,000 \\
+Large custom robot (10,000 discs) & 4PB & \$200,000 \\
+\hline
+\end{longtable}
+
+\subsection{Integration with PGP Processors}
+
+\begin{verbatim}
+    [PGP Processor Cluster]
+              ↓ (PCIe)
+    [Optical Memory Controller]
+         ↓                ↓
+    [Holographic]    [Disc Array]
+    [GST Cache]       [Archive]
+         ↓                ↓
+    [Data Movement Engine (FPGA)]
+\end{verbatim}
+
+The controller manages:
+- Hot data → GST (nanosecond access)
+- Warm data → Holographic (microsecond access)
+- Cold data → Disc array (millisecond access)
+- Automatic migration based on access patterns
+
+\newpage
+
+\section{Interface and Integration}
+
+\subsection{Electrical Interfaces}
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Interface} & \textbf{Bandwidth} & \textbf{Latency} & \textbf{Use Case} \\
+\hline
+PCIe Gen4 x16 & 64 GB/s & <1 μs & Direct CPU/FPGA \\
+PCIe Gen5 x16 & 128 GB/s & <1 μs & High-end \\
+CXL & 64 GB/s & <1 μs & Cache coherent \\
+Ethernet (100GbE) & 12.5 GB/s & 1-10 μs & Network attached \\
+InfiniBand HDR & 25 GB/s & <1 μs & Cluster \\
+\hline
+\end{longtable}
+
+\subsection{Optical Interfaces}
+
+For direct optical connection to PGP processors:
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Type} & \textbf{Bandwidth} & \textbf{Distance} \\
+\hline
+Single-mode fiber array & 100+ Gb/s per fiber & km \\
+Multi-mode fiber ribbon & 25-400 Gb/s per ribbon & 100m \\
+Free-space optical & 1-10 Tb/s & rack-scale \\
+Waveguide coupling & 1+ Tb/s & on-chip \\
+\hline
+\end{longtable}
+
+\subsection{Protocol Layer}
+
+A unified protocol for optical memory access:
+
+\begin{verbatim}
+    Command (8 bytes):
+    [Opcode (1)] [Address (5)] [Length (2)]
+    
+    Opcodes:
+    0x01: Read page
+    0x02: Write page
+    0x03: Erase block
+    0x04: Status
+    0x05: Configure
+    
+    Response:
+    [Status (1)] [Data...]
+    
+    Status codes:
+    0x00: Success
+    0x01: Busy
+    0x02: Error - uncorrectable
+    0x03: Moving media (disc array)
+\end{verbatim}
+
+\subsection{Software Interface (C Library)}
+
+\begin{verbatim}
+// Initialize optical memory system
+optical_mem_t* optical_init(interface_type_t type, 
+                           void* interface_params);
+
+// Read data page (parallel)
+int optical_read_page(optical_mem_t* mem, 
+                     uint64_t address,
+                     void* buffer,
+                     uint32_t timeout_us);
+
+// Write data page
+int optical_write_page(optical_mem_t* mem,
+                      uint64_t address,
+                      const void* buffer,
+                      uint32_t timeout_us);
+
+// Stream data (for disc arrays)
+int optical_stream_open(optical_mem_t* mem,
+                       uint64_t start_address,
+                       stream_direction_t dir);
+int optical_stream_read(optical_mem_t* mem,
+                       void* buffer,
+                       uint32_t bytes);
+\end{verbatim}
+
+\section{Conclusion}
+
+This document provides complete technical specifications for three optical memory technologies:
+
+\begin{enumerate}
+    \item \textbf{Holographic storage:} Highest density, microsecond access, page-parallel readout. Buildable today with off-the-shelf optics and custom media.
+    \item \textbf{GST-on-waveguide:} Nanosecond access, on-chip integration with silicon photonics, rewritable. Requires custom fabrication but established processes exist.
+    \item \textbf{Optical disc arrays:} Lowest cost per terabyte, commodity components, scalable to petabytes. Ready for immediate deployment.
+\end{enumerate}
+
+All three can be integrated with PGP processors through standard interfaces, providing a complete memory hierarchy from nanosecond to millisecond access times, from megabytes to petabytes capacity, all with non-volatile persistence.
+
+\newpage
+
+\section{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{holographic1}
+H. J. Coufal, D. Psaltis, and G. T. Sincerbox, Eds., \textit{Holographic Data Storage}, Springer, 2000.
+
+\bibitem{holographic2}
+L. Hesselink, S. S. Orlov, and M. C. Bashaw, "Holographic Data Storage Systems," \textit{Proceedings of the IEEE}, vol. 92, no. 8, pp. 1231-1280, 2004.
+
+\bibitem{photopolymer}
+L. Dhar et al., "Recording Media That Exhibit High Dynamic Range for Digital Holographic Data Storage," \textit{Optics Letters}, vol. 24, no. 7, pp. 487-489, 1999.
+
+\bibitem{gst1}
+M. Wuttig and N. Yamada, "Phase-Change Materials for Rewritable Data Storage," \textit{Nature Materials}, vol. 6, pp. 824-832, 2007.
+
+\bibitem{gst2}
+C. R\'ios et al., "Integrated All-Photonic Non-Volatile Multi-Level Memory," \textit{Nature Photonics}, vol. 9, pp. 725-732, 2015.
+
+\bibitem{gst3}
+W. H. P. Pernice and H. Bhaskaran, "Photonic Non-Volatile Memories Using Phase Change Materials," \textit{Applied Physics Letters}, vol. 101, 171101, 2012.
+
+\bibitem{siliconphotonics}
+W. Bogaerts et al., "Silicon Microring Resonators," \textit{Laser \& Photonics Reviews}, vol. 6, no. 1, pp. 47-73, 2012.
+
+\bibitem{bluray}
+Blu-ray Disc Association, "BDXL Format Specification," 2010.
+
+\bibitem{opticalarchive}
+M. A. Neifeld and M. McDonald, "Error Correction for Holographic Data Storage," \textit{Journal of the Optical Society of America A}, vol. 19, no. 11, pp. 2263-2274, 2002.
+
+\bibitem{memhierarchy}
+J. L. Hennessy and D. A. Patterson, \textit{Computer Architecture: A Quantitative Approach}, 6th ed., Morgan Kaufmann, 2017, Chapter 2.
+
+\bibitem{integration}
+M. Hristov, "PGP-1 Computer System Family: Complete Architecture and Build Specifications," viXra/OSF, 2026.
+
+\end{thebibliography}
+
+\newpage
+\section{Licensing and Patent Notice}
+
+\subsection{Document License (CC BY 4.0)}
+This specification document (including its text, tables, diagrams, and build instructions) is released under the
+\textbf{Creative Commons Attribution 4.0 International (CC BY 4.0)} license.
+You may copy and redistribute the material in any medium or format, and remix, transform, and build upon the material,
+provided appropriate attribution is given.
+
+\subsection{Patent Rights}
+\textbf{Important:} CC BY 4.0 is a copyright license for the document and \emph{does not grant any patent license}.
+The optical memory architectures, system designs, and fabrication processes described in this document are
+\textbf{patent-pending}. Accordingly, any commercial implementation of these designs \textbf{may require a separate 
+patent license from the inventor}, if and to the extent that valid patent claims cover such implementations. 
+The term ``patent-pending'' indicates that one or more patent applications have been filed but have not yet 
+matured into issued patents.
+
+\subsection{Research and Educational Use}
+Non-commercial research, educational, and personal experimentation with the described designs is permitted under
+the CC BY 4.0 license, subject to the patent rights notice above. Researchers and hobbyists building prototypes
+for non-commercial purposes are welcome to do so without a patent license.
+
+\subsection{No Legal Advice}
+This notice is provided for clarity and is not legal advice. If you intend to commercialize or distribute products
+implementing the architectures or processes described herein, consult qualified legal counsel regarding patent 
+clearance and licensing.
+
+\subsection{Contact}
+For commercial licensing inquiries, custom development, or engineering support:
+
+\begin{center}
+\texttt{M.V.Hristov@proton.me}
+\end{center}
+
+\subsection{Repository Access}
+Complete specifications, updates, and supporting materials are available at:
+
+\begin{itemize}
+    \item \textbf{Main Repository (GitHub):} \href{https://github.com/MartinVHristov/Optical-Memory-Systems}{github.com/MartinVHristov/Optical-Memory-Systems}
+    \item \textbf{OSF Mirror:} \href{https://osf.io/dav6s/overview}{osf.io/dav6s/overview}
+    \item \textbf{Academia.edu:} \href{https://independent.academia.edu/MartinHristov37}{independent.academia.edu/MartinHristov37}
+    \item \textbf{viXra:} \href{https://ai.vixra.org/author/martin_hristov}{ai.vixra.org/author/martin\_hristov}
+\end{itemize}
+
+\end{document}
+
